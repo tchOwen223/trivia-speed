@@ -1,0 +1,15 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Mock Menti quiz</title>
+<style>body{font:18px system-ui;margin:0}header{padding:10px;background:#eee}main{padding:20px;max-width:600px;margin:auto}main button{display:block;width:100%;margin:8px 0;padding:14px;font-size:18px}#log{white-space:pre;font:13px monospace;background:#f5f5f5;padding:8px}</style></head>
+<body><header><button id="menu">Menu</button></header><main id="m"></main><div id="log"></div>
+<script>
+const Q=[["How many UN Sustainable Development Goals are there?",["12","15","17","21"]],["What did the E in UNICEF originally stand for?",["Education","Emergency","Equality","Environment"]],["Which year was the UN Refugee Convention adopted?",["1945","1951","1967","1979"]]];
+const m=document.getElementById('m'),L=document.getElementById('log');let i=-1,shown=0;
+const out=s=>L.textContent+=s+'\n';
+function nameScreen(){m.innerHTML='<h2>Enter your name</h2><input type="text" id="n"><button id="j">Join quiz</button>';document.getElementById('j').onclick=()=>{out('joined as '+document.getElementById('n').value);wait()}}
+function wait(){m.innerHTML='<h2>Get ready</h2><p>Waiting for the next question</p><button>Recent</button>';setTimeout(next,1500)}
+function next(){i++;if(i>=Q.length){m.innerHTML='<h2>Thanks for joining</h2><button>New question</button><button>Recent</button>';return}
+ const [q,o]=Q[i];m.innerHTML='<h2>'+q+'</h2>'+o.map(x=>'<button class="opt">'+x+'</button>').join('')+'<button>Recent</button>';shown=performance.now();
+ m.querySelectorAll('button').forEach(b=>b.onclick=()=>{const ms=Math.round(performance.now()-shown);out((b.classList.contains('opt')?'ANSWER ':'WRONG BUTTON ')+b.textContent+' after '+ms+' ms');if(b.classList.contains('opt')){m.innerHTML='<h2>Answer submitted</h2>';setTimeout(wait,800)}})}
+document.getElementById('menu').onclick=()=>out('WRONG BUTTON Menu');
+nameScreen();
+</script></body></html>
